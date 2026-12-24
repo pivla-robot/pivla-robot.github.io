@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PiVLA: Physical-Interaction-aware Vision-Language-Action Policy</title>
+<meta name="description" content="A vision-language-action policy that learns a physical interaction representation from vision, language and contact, and uses it to guide force-sensitive manipulation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235a41b0'/%3E%3Cpath d='M9 8v16M9 9h9a5 5 0 0 1 0 10H9' fill='none' stroke='%23fff' stroke-width='3.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="hero"><div class="hero-inner">
+<p class="venue">Preprint · 2026</p>
+<h1>PiVLA: Physical-Interaction-aware Vision-Language-Action Policy for <span style="white-space:nowrap">Force-Sensitive</span> Manipulation</h1>
+<!-- AUTHORS: replace the next two lines. -->
+<p class="authors">Author names to be added</p>
+<p class="affil">Affiliations to be added</p>
+<div class="links">
+<!-- ARXIV: when the paper is online, replace the next line by
+<a class="btn primary" href="https://arxiv.org/abs/XXXX.XXXXX">Paper (arXiv)</a> -->
+<span class="btn disabled">Paper (arXiv): coming soon</span>
+<a class="btn" href="#how">How it works</a>
+<a class="btn" href="data.html">Tasks and data</a>
+<a class="btn" href="results.html">Results</a>
+<a class="btn" href="trials.html">Robot trials</a>
+<a class="btn" href="video.html">Video</a>
+<span class="btn disabled">Code and data: to be released</span>
+</div>
+</div></header>
+<main>
+<figure class="clip teaser" data-src="media/clips/teaser.mp4" data-loop data-natural data-still="media/figures/fig1.webp" data-alt="Overview: two identical cartons with different loads, failures of prior policies, and the readout and results of PiVLA">
+<figcaption>An empty (10 g) and a filled (250 g) carton look the same and receive the same instruction, yet each needs a grasp that is unsafe for the other. Prior policies crush, drop or fail to lift the filled one. PiVLA fuses touch with image and language into a physical interaction representation that guides the action: its readout is the same for both cartons until the lift, and then separates toward the grip demonstrated for each load.</figcaption>
+</figure>
+
+<h2 id="abstract">Abstract</h2>
+<p style="max-width:750px">Vision-Language-Action (VLA) models produce semantically and geometrically correct motions, yet the same motion can crush or drop an object depending on grasp force. Recent force-aware VLAs treat force as an input or control target but do not represent what interaction a given context calls for. We present PiVLA, a VLA that learns an intermediate <em>physical interaction representation</em>: a dedicated token fusing vision, language, and contact, supervised by per-group distributions of safe demonstrated interaction and recurring interaction prototypes, and used to directly guide a flow-matching action expert. We validate on two real-robot tasks: i) six damage-prone produce categories, each with its own grasp, and ii) appearance-identical cartons with disjoint safe grasp intervals, where the grasp can only be resolved through contact. PiVLA reaches the highest safe success on both tasks against force-agnostic and equal-input force-aware baselines, delivers more cartons of unseen intermediate loads than every baseline, and its readout separates the hidden loads once the object is lifted. Ablations support the combined contribution of physical supervision and direct action guidance to load-adaptive manipulation. Code and data will be released.</p>
+
+<h2>Results at a glance</h2>
+<div class="stats">
+<div class="stat"><div class="value">82.5 → 91.3%</div><div class="label">safe success over both tasks, against ForceVLA with the same contact input (80 trials per policy)</div></div>
+<div class="stat"><div class="value">0 of 80</div><div class="label">trials with a damaged object; every other policy damaged two or three</div></div>
+<div class="stat"><div class="value">20/20 cartons</div><div class="label">empty and filled, identical in look and instruction; 16/20 for ForceVLA, 12/20 for π<sub>0</sub> and π<sub>0.5</sub></div></div>
+<div class="stat"><div class="value">20/20 unseen</div><div class="label">cartons of 120 g and 180 g, loads between those of the training data; 16/20 for ForceVLA, 15/20 for π<sub>0</sub>, 14/20 for π<sub>0.5</sub></div></div>
+</div>
+
+<h2 id="how">How it works</h2>
+<p>Three views of the method: the information flow of one decision, the readout of the policy before and after the lift, and what each component adds.</p>
+<div class="tabs" role="tablist" aria-label="Views of the method">
+<button type="button" role="tab" data-view="decision">One decision</button>
+<button type="button" role="tab" data-view="readout">Contact reveals the load</button>
+<button type="button" role="tab" data-view="ablation">What each part adds</button>
+</div>
+
+<div class="viz-card" id="view-decision" role="tabpanel">
+<div class="diagram scroll"><svg id="diagram" viewBox="0 0 1060 556" role="group" aria-label="Information flow of PiVLA"></svg></div>
+<div class="viz-controls"><button type="button" id="trace">▶ Trace one decision</button><button type="button" id="prev" aria-label="Previous block">‹</button><button type="button" id="next" aria-label="Next block">›</button></div>
+<div class="info" id="decision-info" aria-live="polite"><p>One decision of PiVLA, as in Fig. 2 of the paper. Click a block for its role and its equation, or <b>trace one decision</b> to follow the inputs to the action. The dashed part exists only during training.</p></div>
+</div>
+
+<div class="viz-card" id="view-readout" role="tabpanel" hidden>
+<div class="viz-grid">
+<div><h3>Predicted grasp signal in two real trials</h3><svg id="readout-chart" viewBox="0 0 560 330" role="img" aria-label="The readout is the same for both cartons until the lift, then rises to 0.69 for the filled and 0.16 for the empty carton"></svg>
+<h3 style="margin-top:10px">Touch at lift, both fingers</h3><div class="taxels off" id="taxels"></div></div>
+<div><h3>Third-person view</h3><img id="trial-frame" class="trial-frame" src="media/stills/trial-1.jpg" alt="Frame of a carton trial"></div>
+</div>
+<div class="viz-controls"><button type="button" id="readout-play">▶ Play</button><div id="stages" aria-label="Stage"></div><input type="range" id="phase" min="0" max="1000" value="120" aria-label="Position along the trial"></div>
+<div class="info"><div id="readout-info"></div><p class="caption" style="max-width:none;margin-bottom:0">Data of Fig. 1 of the paper, one trial per load. The taxel maps show the change over the first second of the lift (purple: increase, orange: decrease). The time axis is schematic, and the frames illustrate the stages.</p></div>
+</div>
+
+<div class="viz-card" id="view-ablation" role="tabpanel" hidden>
+<div class="viz-controls"><span>Variant</span><div id="variants" aria-label="Variant"></div></div>
+<div class="viz-body" id="ablation-body"></div>
+<div class="viz-controls" style="padding:0;border-bottom:0"></div>
+<div class="info" style="min-height:120px"><div id="ablation-info"></div><p class="caption" style="margin-bottom:0">Filled cartons, 10 trials per variant in one shared session (<a href="results.html#ablations">Table 2</a> of the paper).</p></div>
+</div>
+
+<h2>Explore the results</h2>
+<div class="cards">
+<a class="card" href="data.html"><b>Tasks and data →</b><span>Six produce categories, two cartons that look the same, and 125 demonstrations with bilateral touch, collected with a scripted grasp.</span></a>
+<a class="card" href="results.html"><b>Results →</b><span>Safe success for four policies, grasp profiles, ablations, and cartons at loads that were never demonstrated.</span></a>
+<a class="card" href="trials.html"><b>Robot trials →</b><span>The four policies side by side on the same carton, one trial per produce category, and the failure on an unseen shape.</span></a>
+</div>
+
+<h2 id="bibtex">BibTeX</h2>
+<div class="bib"><button type="button" class="btn" id="copy-bib">Copy</button><pre id="bib">@article{pivla2026,
+  title         = {{PiVLA}: Physical-Interaction-aware Vision-Language-Action Policy
+                   for Force-Sensitive Manipulation},
+  author        = {Author names to be added},
+  journal       = {arXiv preprint arXiv:XXXX.XXXXX},
+  year          = {2026}
+}</pre></div>
+</main>
+<footer class="site-footer"><p>PiVLA project page. Mathematics rendered with KaTeX (MIT licence).</p></footer>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/how.js"></script>
+</body>
+</html>

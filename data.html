@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasks and data: PiVLA</title>
+<meta name="description" content="The two real-robot tasks of PiVLA-data and how the demonstrations were collected.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235a41b0'/%3E%3Cpath d='M9 8v16M9 9h9a5 5 0 0 1 0 10H9' fill='none' stroke='%23fff' stroke-width='3.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<nav class="topbar" aria-label="Pages"><a href="index.html">← Overview</a><a href="index.html#how">How it works</a><a href="data.html" aria-current=page>Tasks and data</a><a href="results.html">Results</a><a href="trials.html">Robot trials</a><a href="video.html">Video</a></nav>
+<main>
+<h1>Tasks and data</h1>
+<div class="two-col">
+<div>
+<p>PiVLA-data separates what recognition and contact each supply. Both tasks follow the same pick, transfer and place procedure, and they differ in what determines the grasp: the <b>named category</b> in Task 1, and a <b>load that cannot be seen</b> in Task 2.</p>
+<p>The setup is a UR5e arm with a Robotiq Hand-E gripper. Each fingertip carries a 5 × 5 taxel array. One camera watches the scene and a second one is mounted on the wrist. The force–torque sensor at the tool flange is used only to collect demonstrations and is not an input of the policy.</p>
+</div>
+<figure><img src="media/stills/carton-placed.jpg" alt="The gripper places a white carton in the yellow target box" width="900" height="651"><figcaption>Third-person view: the robot places a carton in the target box.</figcaption></figure>
+</div>
+
+<h2>Task 1: Object Package</h2>
+<p>The robot picks a named produce item and places it in a container. The six categories differ in mass, shape and compliance. The instruction names the category, so vision and language identify which grasp is needed.</p>
+<div class="photos fig"><figure><img src="media/stills/wrist-apple.jpg" alt="Wrist view of the apple between the fingers" width="360" height="240"><figcaption>apple</figcaption></figure><figure><img src="media/stills/wrist-banana.jpg" alt="Wrist view of the banana between the fingers" width="360" height="240"><figcaption>banana</figcaption></figure><figure><img src="media/stills/wrist-cucumber.jpg" alt="Wrist view of the cucumber between the fingers" width="360" height="240"><figcaption>cucumber</figcaption></figure><figure><img src="media/stills/wrist-kiwifruit.jpg" alt="Wrist view of the kiwifruit between the fingers" width="360" height="240"><figcaption>kiwifruit</figcaption></figure><figure><img src="media/stills/wrist-potato.jpg" alt="Wrist view of the potato between the fingers" width="360" height="240"><figcaption>potato</figcaption></figure><figure><img src="media/stills/wrist-tomato.jpg" alt="Wrist view of the tomato between the fingers" width="360" height="240"><figcaption>tomato</figcaption></figure></div>
+
+<h2>Task 2: Tactile Payload Sensing</h2>
+<p>The objects are lidded, opaque paper cartons of one size, either empty (about 10 g) or filled (about 250 g). Appearance and instruction are the same for both. The grasp that lifts the filled carton visibly deforms the empty one, and the light grasp cannot lift the filled one. The right grasp can be inferred only from contact, and only once the lift begins.</p>
+<figure class="fig"><div class="photos pair"><img src="media/stills/carton-wrist-a.jpg" alt="Wrist view of a closed white carton" width="540" height="432"><img src="media/stills/carton-wrist-b.jpg" alt="Wrist view of a second carton that looks the same" width="540" height="432"></div><figcaption style="max-width:676px">10 g or 250 g? Two wrist views of Task 2, with the instruction “grasp the carton from the table and place it into the box”.</figcaption></figure>
+
+<h2>How a demonstration is collected</h2>
+<p>Demonstrations use shared control. Object position and yaw vary, so the operator aligns the gripper horizontally, while a script controls descent, closing, lift, transport and placement. The part of the grasp that depends on the load is therefore produced by the script and not chosen by the operator.</p>
+<figure class="clip fig" style="max-width:760px" data-src="media/clips/collection.mp4" data-note="One demonstration with a filled carton: alignment, light grasp, slow lift, re-grasp, placement"><figcaption>One demonstration of Task 2 with a filled carton.</figcaption></figure>
+<dl class="facts">
+<dt>Light grasp</dt><dd>Closing stops at a tactile threshold. For cartons it is 0.15 V, the same for both loads. For produce it depends on the category.</dd>
+<dt>Slow lift</dt><dd>Cartons are first lifted at 2 mm/s for 5 mm.</dd>
+<dt>Re-grasp</dt><dd>A pull of at least 0.45 N at the flange triggers a firmer grasp, up to 0.70 V, while the lift continues.</dd>
+<dt>Bench check</dt><dd>The firm threshold carries the filled carton in 20 of 20 bench trials and visibly deforms an empty one.</dd>
+<dt>Rejected episodes</dt><dd>Premature contact, alignment error above 4 mm, failed lifts, drops and placement outside the target are discarded and re-recorded.</dd>
+</dl>
+
+<h2>The dataset</h2>
+<dl class="facts">
+<dt>Demonstrations</dt><dd>125 accepted: 95 for Task 1 (15 per category, 20 for banana) and 30 for Task 2 (15 per load)</dd>
+<dt>Frames</dt><dd>41,988 at 10 Hz</dd>
+<dt>Recorded signals</dt><dd>Two RGB views, robot state, taxel voltages of both fingers, flange wrench and commanded actions</dd>
+<dt>Objects</dt><dd>Four instances per produce category; ten cartons shared by both loads</dd>
+<dt>Split</dt><dd>117 episodes for training and 8 for validation, one per condition</dd>
+<dt>Cameras</dt><dd>ZED 2i (third person) and OAK-D (wrist)</dd>
+</dl>
+
+<h2>Supervision groups</h2>
+<p>Safe contact depends on the object, its physical condition and the stage of the task. Each supervised frame belongs to one of 15 groups, whose tactile statistics are computed on the training episodes. The group selects the training target and is never given to the policy.</p>
+<div class="table-wrap scroll"><table class="results"><thead><tr><th class="l">Task</th><th class="l">Group</th><th class="l">Frames</th><th>Count</th></tr></thead><tbody>
+<tr><td class="l">Produce</td><td class="l">grasp, per category</td><td class="wrap">from the start of the descent until the lift begins</td><td>6</td></tr>
+<tr><td class="l">Produce</td><td class="l">hold, per category</td><td class="wrap">from the lift until release</td><td>6</td></tr>
+<tr><td class="l">Cartons</td><td class="l">prior, shared by both loads</td><td class="wrap">until the load cue of the filled carton has had time to appear</td><td>1</td></tr>
+<tr><td class="l">Cartons</td><td class="l">firm, filled carton</td><td class="wrap">after that point</td><td>1</td></tr>
+<tr><td class="l">Cartons</td><td class="l">light, empty carton</td><td class="wrap">after that point</td><td>1</td></tr>
+</tbody></table></div>
+</main>
+<footer class="site-footer"><p>PiVLA project page. Mathematics rendered with KaTeX (MIT licence).</p></footer>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

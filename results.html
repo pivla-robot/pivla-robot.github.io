@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results: PiVLA</title>
+<meta name="description" content="Real-robot results of PiVLA: safe success, grasp profiles, ablations and unseen loads.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235a41b0'/%3E%3Cpath d='M9 8v16M9 9h9a5 5 0 0 1 0 10H9' fill='none' stroke='%23fff' stroke-width='3.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<nav class="topbar" aria-label="Pages"><a href="index.html">← Overview</a><a href="index.html#how">How it works</a><a href="data.html">Tasks and data</a><a href="results.html" aria-current=page>Results</a><a href="trials.html">Robot trials</a><a href="video.html">Video</a></nav>
+<main>
+<h1>Results</h1>
+<p>Every policy starts from \(\pi_0\) (\(\pi_{0.5}\) from its own base model), is fine-tuned on the same demonstrations with the same recipe, and keeps the vision-language weights frozen. The primary metric is <b>safe success</b>: the object reaches the target without permanent damage.</p>
+<dl class="facts">
+<dt>Trials</dt><dd>10 per condition and policy, on object instances that are absent from the demonstrations</dd>
+<dt>Placements</dt><dd>The same set for all policies, with the policy order alternated between rounds</dd>
+<dt>Control</dt><dd>The policy produces every motion, including closing, lift and release; the scripted grasp of the data collection is disabled</dd>
+<dt>Damage</dt><dd>A crease or dent that remains after release</dd>
+<dt>Equal input</dt><dd>ForceVLA receives the same 50-D contact input as PiVLA and shares its backbone and fusion block, so the two differ only in the physical branch</dd>
+</dl>
+
+<h2>Safe success on both tasks</h2>
+<div class="viz-card">
+<div class="viz-controls"><span>Conditions</span><div id="success-set" aria-label="Conditions"></div></div>
+<div class="viz-body"><div class="bars" id="success"></div></div>
+</div>
+<p>PiVLA reaches 91.3% overall, 8.8 percentage points above ForceVLA, and is the only policy that damages no object. The gain from the physical branch is 5 points on produce, where the category already suggests a grasp, and 20 points on cartons, where vision and language leave it open. Without contact, \(\pi_0\) and \(\pi_{0.5}\) succeed on 90–100% of the empty cartons and on only 20–30% of the filled ones.</p>
+<p class="caption" style="max-width:none"><b>Table 1 of the paper.</b> Safe success (%), 10 trials per cell. Damaged: trials out of 80 in which the object was damaged.</p>
+<div class="table-wrap scroll"><table class="results"><thead>
+<tr><th></th><th></th><th colspan="7" class="c">Task 1: Object Package</th><th colspan="3" class="c">Task 2: Cartons</th><th></th><th></th></tr>
+<tr><th class="l">Policy</th><th class="c">Contact</th><th>Apple</th><th>Ban.</th><th>Cuc.</th><th>Kiwi</th><th>Pot.</th><th>Tom.</th><th>Avg.</th><th>Empty</th><th>Filled</th><th>Avg.</th><th>Overall</th><th>Damaged</th></tr></thead><tbody>
+<tr><td class="l">π<sub>0</sub></td><td class="c">–</td><td>70</td><td>50</td><td>60</td><td>70</td><td>60</td><td>80</td><td>65.0</td><td class="best">100</td><td>20</td><td>60.0</td><td>63.8</td><td>2</td></tr>
+<tr><td class="l">π<sub>0.5</sub></td><td class="c">–</td><td>60</td><td>60</td><td>70</td><td>80</td><td>80</td><td>70</td><td>70.0</td><td>90</td><td>30</td><td>60.0</td><td>67.5</td><td>3</td></tr>
+<tr><td class="l">ForceVLA</td><td class="c">✓</td><td>80</td><td>80</td><td>80</td><td class="best">90</td><td>80</td><td class="best">90</td><td>83.3</td><td>90</td><td>70</td><td>80.0</td><td>82.5</td><td>3</td></tr>
+<tr class="ours"><td class="l best">PiVLA</td><td class="c">✓</td><td class="best">90</td><td class="best">90</td><td class="best">90</td><td>80</td><td class="best">100</td><td>80</td><td class="best">88.3</td><td class="best">100</td><td class="best">100</td><td class="best">100</td><td class="best">91.3</td><td class="best">0</td></tr>
+</tbody></table></div>
+
+<h2>Grasp profiles of successful trials</h2>
+<p>The policies succeed with quite different grasps. The demonstrations lie in a narrow band because closing stops at a preset threshold. On the cartons, which look the same, PiVLA follows both demonstrated levels, about 0.16 V for the empty and 0.69 V for the filled one.</p>
+<figure class="framed fig"><div class="panels" id="profiles"></div><div class="legend" id="profile-legend"></div>
+<figcaption>Redrawn from Fig. 3 of the paper: distribution of the grasp signal \(f_t\) (V) from the start of the lift until the gripper opens, over successful trials. Each panel has its own scale; hover a box for its values.</figcaption></figure>
+
+<h2 id="ablations">Ablations</h2>
+<p>Both losses keep the embeddings of the token apart: their mean cosine is 0.10–0.19, against 0.99 when only the architecture is kept. That alone does not lift more filled cartons. Combining both losses with direct guidance raises the count from 5 to 10 of 10, and removing only the guidance leaves it at 7. The full model also tightens its grasp in the first 15 mm of the lift in 9 of 10 trials, when the load starts to be felt. <a href="index.html#ablation">Compare the variants interactively.</a></p>
+<p class="caption" style="max-width:none"><b>Table 2 of the paper.</b> Ablations on held-out cartons in one shared session. The full model was not run on empty cartons in this session; it completes 10 of 10 in the main evaluation.</p>
+<div class="table-wrap scroll"><table class="results"><thead><tr><th class="l">Variant</th><th class="c">\(\mathcal L_{\mathrm{dist}}\)</th><th class="c">\(\mathcal L_{\mathrm{proto}}\)</th><th class="c">\(\mathbf G_{\mathrm{phy}}\)</th><th>Filled</th><th>Empty</th><th>\(\mathbf z_{\mathrm{phy}}\) cosine</th><th>Tactile rise</th></tr></thead><tbody>
+<tr><td class="l">Architecture only</td><td class="c">–</td><td class="c">–</td><td class="c">✓</td><td>5/10</td><td>4/5</td><td>0.99</td><td>6/10</td></tr>
+<tr><td class="l">Prototype only</td><td class="c">–</td><td class="c">✓</td><td class="c">✓</td><td>5/10</td><td>5/5</td><td>0.10</td><td>5/10</td></tr>
+<tr><td class="l">Distribution only</td><td class="c">✓</td><td class="c">–</td><td class="c">✓</td><td>5/10</td><td>5/5</td><td>0.19</td><td>7/10</td></tr>
+<tr><td class="l">No extra guidance</td><td class="c">✓</td><td class="c">✓</td><td class="c">–</td><td>7/10</td><td>5/5</td><td>0.11</td><td>7/10</td></tr>
+<tr class="ours"><td class="l best">PiVLA (full)</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td><td class="best">10/10</td><td>–</td><td>0.11</td><td class="best">9/10</td></tr>
+</tbody></table></div>
+
+<h2 id="loads">Loads that were never demonstrated</h2>
+<p>Cartons of 120 g and 180 g keep the look and the geometry of the training cartons and lie between their loads. PiVLA delivers all 20 safely. Its readout also takes intermediate values: \(\lambda\) places the predicted mean between the training targets of the empty (0) and the filled carton (1). Before the lift it is the same for every load; while the carton is carried, it grows with the load (Spearman \(\rho=0.83\) over the sweep).</p>
+<div class="viz-card"><div class="viz-grid">
+<div><h3>Safe success (%)</h3><svg id="load-success" viewBox="0 0 540 330" role="img" aria-label="Safe success by carton mass for four policies; the values are in Table 3"></svg></div>
+<div><h3>Readout λ of PiVLA while carried</h3><svg id="lambda" viewBox="0 0 420 330" role="group" aria-label="Readout by carton mass"></svg>
+<div class="legend"><span><i class="dot" style="--c:#5a41b0"></i>sweep trial</span><span><i class="line" style="--c:#5a41b0"></i>sweep mean</span><span><i class="ring" style="--c:#d55e00"></i>mean of all carton trials</span></div></div>
+</div>
+<div class="viz-controls" style="padding:0;border-bottom:0"></div>
+<div class="viz-body"><p class="caption" style="margin:0;max-width:none">Left: Table 3 of the paper, 10 trials per load. Right: from Fig. 4, the 17 successful trials of a separate sweep with four trials per load; the other three attempts, at 60 g and 180 g, slipped during the lift. Rings: means given in Sec. 5.4.</p></div></div>
+<p class="caption" style="max-width:none"><b>Table 3 of the paper.</b> Cartons: safe success (%). Zucchini: an unseen object under the cucumber instruction; <em>task</em> counts deliveries (%), <em>safe</em> deliveries without permanent damage (%).</p>
+<div class="table-wrap scroll"><table class="results"><thead>
+<tr><th></th><th></th><th colspan="4" class="c">Carton mass</th><th colspan="2" class="c">Zucchini (unseen)</th></tr>
+<tr><th class="l">Policy</th><th class="c">Contact</th><th>10 g</th><th>120 g, unseen</th><th>180 g, unseen</th><th>250 g</th><th>Task</th><th>Safe</th></tr></thead><tbody>
+<tr><td class="l">π<sub>0</sub></td><td class="c">–</td><td class="best">100</td><td>90</td><td>60</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td class="l">π<sub>0.5</sub></td><td class="c">–</td><td>90</td><td>80</td><td>60</td><td>30</td><td>80</td><td>0</td></tr>
+<tr><td class="l">ForceVLA</td><td class="c">✓</td><td>90</td><td>70</td><td>90</td><td>70</td><td>10</td><td class="best">10</td></tr>
+<tr class="ours"><td class="l best">PiVLA</td><td class="c">✓</td><td class="best">100</td><td class="best">100</td><td class="best">100</td><td class="best">100</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+
+<h2>Limits</h2>
+<p><b>A new shape is not solved.</b> A zucchini under the cucumber instruction is touched at about 40 mm, narrower than any training cucumber. PiVLA, \(\pi_0\) and ForceVLA together lift one in 30 trials. \(\pi_{0.5}\) delivers 8 of 10, all with visible indentations, so none is safe. Delivery alone can hide permanent damage. <a href="trials.html#zucchini">See the trials.</a></p>
+<p><b>Scope.</b> The supervision describes safe interaction per task, condition and stage, not per object instance, and the evaluation uses one robot and one gripper.</p>
+</main>
+<footer class="site-footer"><p>PiVLA project page. Mathematics rendered with KaTeX (MIT licence).</p></footer>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/results.js"></script>
+</body>
+</html>
