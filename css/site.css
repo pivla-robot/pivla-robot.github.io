@@ -48,6 +48,7 @@ figcaption,.caption{font-size:14px;line-height:1.55;color:var(--muted);margin-to
 .fig{margin:16px 0 28px}
 .framed{border:1px solid var(--line);border-radius:var(--radius);padding:16px}
 .teaser{margin:32px 0 0}
+.teaser img{width:100%}
 .two-col{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:20px;align-items:start}
 .two-col p{max-width:none}
 .two-col img{border-radius:var(--radius);border:1px solid var(--line);width:100%}
@@ -65,7 +66,7 @@ figcaption,.caption{font-size:14px;line-height:1.55;color:var(--muted);margin-to
 .natural .chip{position:static;width:max-content;max-width:none;margin:0 14px 12px}
 .clips{display:grid;gap:18px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .clips.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.clips:not(:has(figure:not([hidden])))::after{content:"Clips will be added.";color:var(--muted);font-size:14px}
+.clips:has(figure):not(:has(figure:not([hidden])))::after{content:"Clips will be added.";color:var(--muted);font-size:14px}
 .clip-title{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:0 0 6px;font-weight:650}
 .clip-title span:last-child{font-weight:400;color:var(--muted);white-space:nowrap}
 .clips figcaption{margin-top:7px;font-size:13px;text-align:left}
@@ -73,6 +74,21 @@ figcaption,.caption{font-size:14px;line-height:1.55;color:var(--muted);margin-to
 .photos.pair{grid-template-columns:repeat(2,minmax(0,1fr));max-width:676px}
 .photos img{border-radius:8px;width:100%}
 .photos figcaption{text-align:center;margin-top:5px;font-size:13px}
+
+/* grasp signal under a video */
+.signal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:8px}
+.signal svg,#pair-body svg{width:100%;cursor:ew-resize;touch-action:pan-y}
+.signal .side b{display:block;font-size:15px;font-weight:650;font-variant-numeric:tabular-nums;margin-bottom:5px;text-align:right}
+.pads{display:flex;gap:6px}
+.pad{display:grid;grid-template-columns:repeat(5,9px);border:1px solid #cfc5f0}
+.pad i{width:9px;height:9px;background:#fff}
+#pair-body{margin-top:18px}
+#pair-body h3{font-size:14px;margin:0 0 6px}
+.touches{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:12px;font-size:14px}
+.touch{display:flex;align-items:center;gap:12px}
+.touch span{font-variant-numeric:tabular-nums;min-width:48px}
+.touch .pad{grid-template-columns:repeat(5,13px)}
+.touch .pad i{width:13px;height:13px}
 
 /* tiles and cards */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}

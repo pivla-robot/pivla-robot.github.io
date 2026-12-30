@@ -21,6 +21,7 @@
 <div class="viz-controls"><span>Load</span><div id="load" aria-label="Load of the carton"></div><button type="button" id="play-all" disabled>▶ Play all</button><button type="button" id="restart" disabled>Restart</button></div>
 <div class="viz-body"><div class="clips" id="carton-clips"></div></div>
 </div>
+<p class="caption signal-note" style="max-width:none" hidden>The curve below each clip is the grasp signal of that trial in volts: the sum of all taxels of both fingers after subtracting the open-gripper reading. Click it to move the video. \(\pi_0\) and \(\pi_{0.5}\) do not receive this signal; it is only recorded. Dashed: predicted mean of PiVLA. Squares: the two 5 × 5 arrays.</p>
 
 <h2>Six categories, six grasps</h2>
 <p>PiVLA on Task 1, one trial per category. It succeeds safely in 53 of 60 trials and damages no item.</p>
@@ -39,5 +40,6 @@
 <script src="js/data.js"></script>
 <script src="js/site.js"></script>
 <script src="js/trials.js"></script>
+<script src="js/signal.js"></script>
 </body>
 </html>

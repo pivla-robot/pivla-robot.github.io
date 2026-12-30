@@ -46,9 +46,24 @@ Ziren&nbsp;Gong<sup>1,†</sup></p>
 </div>
 </div></header>
 <main>
-<figure class="clip teaser" data-src="media/clips/teaser.mp4" data-loop data-natural data-still="media/figures/fig1.webp" data-alt="Overview: two identical cartons with different loads, failures of prior policies, and the readout and results of PiVLA">
+<figure class="teaser"><img class="framed" src="media/figures/fig1.webp" alt="Overview: two identical cartons with different loads, failures of prior policies, and the readout and results of PiVLA" width="1988" height="791">
 <figcaption>An empty (10 g) and a filled (250 g) carton look the same and receive the same instruction, yet each needs a grasp that is unsafe for the other. Prior policies crush, drop or fail to lift the filled one. PiVLA fuses touch with image and language into a physical interaction representation that guides the action: its readout is the same for both cartons until the lift, and then separates toward the grip demonstrated for each load.</figcaption>
 </figure>
+
+<section id="pair" hidden>
+<h2>Same look, different load</h2>
+<p>PiVLA with an empty and a filled carton, aligned at the start of the lift. Up to that point both grasps are the same. Then the load is felt, and only the filled carton is held more firmly.</p>
+<div class="viz-card">
+<div class="viz-body"><div class="clips">
+<div><div class="clip-title"><span>Empty carton</span><span>10 g</span></div><div class="frame empty"><div class="slot"><b>Video and signal to be added</b><code>carton-10g-pivla.mp4 + .json</code></div></div></div>
+<div><div class="clip-title"><span>Filled carton</span><span>250 g</span></div><div class="frame empty"><div class="slot"><b>Video and signal to be added</b><code>carton-250g-pivla.mp4 + .json</code></div></div></div>
+</div>
+<div id="pair-body" hidden><h3>Grasp signal (V)</h3><svg role="img" aria-label="Grasp signal of both trials over time, in volts"></svg>
+<div class="touches"><div class="touch"></div><div class="touch"></div></div></div></div>
+<div class="viz-controls"><button type="button" id="pair-play">▶ Play</button><button type="button" id="pair-restart">Restart</button><span class="muted">Click or drag on the curve to move both videos.</span></div>
+</div>
+<p class="caption" style="max-width:none">One trial per load. Signal: sum of all taxels of both fingers after subtracting the open-gripper reading. Dashed: predicted mean of PiVLA. Band: mean and spread of the demonstrations for that load. Squares: the two 5 × 5 arrays (purple: rise, orange: fall).</p>
+</section>
 
 <h2 id="abstract">Abstract</h2>
 <p style="max-width:750px">Vision-Language-Action (VLA) models produce semantically and geometrically correct motions, yet the same motion can crush or drop an object depending on grasp force. Recent force-aware VLAs treat force as an input or control target but do not represent what interaction a given context calls for. We present PiVLA, a VLA that learns an intermediate <em>physical interaction representation</em>: a dedicated token fusing vision, language, and contact, supervised by per-group distributions of safe demonstrated interaction and recurring interaction prototypes, and used to directly guide a flow-matching action expert. We validate on two real-robot tasks: i) six damage-prone produce categories, each with its own grasp, and ii) appearance-identical cartons with disjoint safe grasp intervals, where the grasp can only be resolved through contact. PiVLA reaches the highest safe success on both tasks against force-agnostic and equal-input force-aware baselines, delivers more cartons of unseen intermediate loads than every baseline, and its readout separates the hidden loads once the object is lifted. Ablations support the combined contribution of physical supervision and direct action guidance to load-adaptive manipulation. Code and data will be released.</p>
@@ -117,5 +132,6 @@ Ziren&nbsp;Gong<sup>1,†</sup></p>
 <script src="js/data.js"></script>
 <script src="js/site.js"></script>
 <script src="js/how.js"></script>
+<script src="js/signal.js"></script>
 </body>
 </html>
