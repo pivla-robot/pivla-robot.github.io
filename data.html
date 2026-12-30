@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<nav class="topbar" aria-label="Pages"><a href="index.html">← Overview</a><a href="index.html#how">How it works</a><a href="data.html" aria-current=page>Tasks and data</a><a href="results.html">Results</a><a href="trials.html">Robot trials</a><a href="video.html">Video</a></nav>
+<nav class="topbar" aria-label="Pages"><a href="index.html">← Overview</a><a href="index.html#how">How it works</a><a href="data.html" aria-current=page>Tasks and data</a><a href="results.html">Results</a></nav>
 <main>
 <h1>Tasks and data</h1>
 <div class="two-col">
@@ -31,7 +31,6 @@
 
 <h2>How a demonstration is collected</h2>
 <p>Demonstrations use shared control. Object position and yaw vary, so the operator aligns the gripper horizontally, while a script controls descent, closing, lift, transport and placement. The part of the grasp that depends on the load is therefore produced by the script and not chosen by the operator.</p>
-<figure class="clip fig" style="max-width:760px" data-src="media/clips/collection.mp4" data-note="One demonstration with a filled carton: alignment, light grasp, slow lift, re-grasp, placement"><figcaption>One demonstration of Task 2 with a filled carton.</figcaption></figure>
 <dl class="facts">
 <dt>Light grasp</dt><dd>Closing stops at a tactile threshold. For cartons it is 0.15 V, the same for both loads. For produce it depends on the category.</dd>
 <dt>Slow lift</dt><dd>Cartons are first lifted at 2 mm/s for 5 mm.</dd>
@@ -65,6 +64,5 @@
 <script src="vendor/katex/auto-render.min.js"></script>
 <script src="js/data.js"></script>
 <script src="js/site.js"></script>
-<script src="js/signal.js"></script>
 </body>
 </html>

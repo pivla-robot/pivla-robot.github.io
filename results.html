@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<nav class="topbar" aria-label="Pages"><a href="index.html">← Overview</a><a href="index.html#how">How it works</a><a href="data.html">Tasks and data</a><a href="results.html" aria-current=page>Results</a><a href="trials.html">Robot trials</a><a href="video.html">Video</a></nav>
+<nav class="topbar" aria-label="Pages"><a href="index.html">← Overview</a><a href="index.html#how">How it works</a><a href="data.html">Tasks and data</a><a href="results.html" aria-current=page>Results</a></nav>
 <main>
 <h1>Results</h1>
 <p>Every policy starts from \(\pi_0\) (\(\pi_{0.5}\) from its own base model), is fine-tuned on the same demonstrations with the same recipe, and keeps the vision-language weights frozen. The primary metric is <b>safe success</b>: the object reaches the target without permanent damage.</p>
@@ -37,6 +37,18 @@
 <tr><td class="l">ForceVLA</td><td class="c">✓</td><td>80</td><td>80</td><td>80</td><td class="best">90</td><td>80</td><td class="best">90</td><td>83.3</td><td>90</td><td>70</td><td>80.0</td><td>82.5</td><td>3</td></tr>
 <tr class="ours"><td class="l best">PiVLA</td><td class="c">✓</td><td class="best">90</td><td class="best">90</td><td class="best">90</td><td>80</td><td class="best">100</td><td>80</td><td class="best">88.3</td><td class="best">100</td><td class="best">100</td><td class="best">100</td><td class="best">91.3</td><td class="best">0</td></tr>
 </tbody></table></div>
+
+<h2>Failures on the filled carton</h2>
+<p>The filled carton looks like the empty one. Without contact, a policy cannot tell them apart. ForceVLA has contact as an input and still fails in three of ten trials.</p>
+<div class="photos three fig">
+<figure><img src="media/stills/c250-pi0.jpg" alt="The carton has slipped out of the gripper" width="900" height="675"><figcaption><b>π<sub>0</sub></b>: carton dropped (2/10 safe)</figcaption></figure>
+<figure><img src="media/stills/c250-pi05.jpg" alt="The gripper crushes the carton in the box" width="900" height="675"><figcaption><b>π<sub>0.5</sub></b>: carton crushed (3/10 safe)</figcaption></figure>
+<figure><img src="media/stills/c250-forcevla.jpg" alt="The carton stays on the table below the gripper" width="900" height="675"><figcaption><b>ForceVLA</b>: carton not lifted (7/10 safe)</figcaption></figure>
+</div>
+
+<h2>PiVLA on the six produce categories</h2>
+<p>PiVLA succeeds safely in 53 of 60 trials and damages no item. The count under each photo is the number of safe successes in 10 trials.</p>
+<div class="photos fig"><figure><img src="media/stills/t1-apple.jpg" alt="The gripper carries the apple" width="690" height="571"><figcaption>apple, 9/10</figcaption></figure><figure><img src="media/stills/t1-banana.jpg" alt="The gripper carries the banana" width="690" height="571"><figcaption>banana, 9/10</figcaption></figure><figure><img src="media/stills/t1-cucumber.jpg" alt="The gripper carries the cucumber" width="690" height="571"><figcaption>cucumber, 9/10</figcaption></figure><figure><img src="media/stills/t1-kiwifruit.jpg" alt="The gripper carries the kiwifruit" width="690" height="571"><figcaption>kiwifruit, 8/10</figcaption></figure><figure><img src="media/stills/t1-potato.jpg" alt="The gripper carries the potato" width="690" height="571"><figcaption>potato, 10/10</figcaption></figure><figure><img src="media/stills/t1-tomato.jpg" alt="The gripper carries the tomato" width="690" height="571"><figcaption>tomato, 8/10</figcaption></figure></div>
 
 <h2>Grasp profiles of successful trials</h2>
 <p>The policies succeed with quite different grasps. The demonstrations lie in a narrow band because closing stops at a preset threshold. On the cartons, which look the same, PiVLA follows both demonstrated levels, about 0.16 V for the empty and 0.69 V for the filled one.</p>
@@ -74,7 +86,7 @@
 </tbody></table></div>
 
 <h2>Limits</h2>
-<p><b>A new shape is not solved.</b> A zucchini under the cucumber instruction is touched at about 40 mm, narrower than any training cucumber. PiVLA, \(\pi_0\) and ForceVLA together lift one in 30 trials. \(\pi_{0.5}\) delivers 8 of 10, all with visible indentations, so none is safe. Delivery alone can hide permanent damage. <a href="trials.html#zucchini">See the trials.</a></p>
+<p><b>A new shape is not solved.</b> A zucchini under the cucumber instruction is touched at about 40 mm, narrower than any training cucumber. PiVLA, \(\pi_0\) and ForceVLA together lift one in 30 trials. \(\pi_{0.5}\) delivers 8 of 10, all with visible indentations, so none is safe. Delivery alone can hide permanent damage.</p>
 <p><b>Scope.</b> The supervision describes safe interaction per task, condition and stage, not per object instance, and the evaluation uses one robot and one gripper.</p>
 </main>
 <footer class="site-footer"><p>PiVLA project page. Mathematics rendered with KaTeX (MIT licence).</p></footer>
